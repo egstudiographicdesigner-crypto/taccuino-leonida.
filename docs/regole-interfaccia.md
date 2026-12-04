@@ -9,7 +9,7 @@ I valori stanno una volta sola, come token, in `:root` dentro `index.html`: nel 
 - **Stile Grim Open Space** con i colori GTA: rosa Vice `--pink`, arancio tramonto `--orange`, turchese `--teal` su notte indaco.
 - **Cielo dietro tutta l'app** (`.cielo`): sfuma dal viola all'arancio, con stelle in alto e sole, palme e skyline in fondo. Resta fermo mentre si scorre.
 - **Tutte le schede sono di vetro**: `--glass` con `backdrop-filter: blur(20px) saturate(1.5)` e bordo `--glass-line`. Pannelli della mappa e ricerca usano il vetro più pieno `--glass-forte`, la barra in basso `--glass-barra`, perché ci passa sotto il testo. Chi ha «riduci trasparenza» vede il vetro pieno.
-- **Barra in basso**: vetro che galleggia, larga al massimo 464 px, staccata dai bordi di 8 px (più la safe area). Indicatore che scivola sotto la sezione attiva.
+- **Barra in basso**: vetro che galleggia, larga al massimo 464 px, staccata dai bordi di 8 px (più la safe area). La sezione attiva si riconosce solo dalla scritta e dall'icona rosa, senza riquadro intorno (Lele, 4/12/2026).
 - Titoli in Anton, testi in Manrope.
 
 ## 2. Movimento
