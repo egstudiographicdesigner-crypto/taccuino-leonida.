@@ -88,7 +88,7 @@ test("Crediti CC BY presenti nell'app (GTADB e Open GTA 6 Map)", () => {
 
 test("I colori stanno nelle variabili di :root", () => {
   const css = indice.match(/<style>([\s\S]*?)<\/style>/)[1];
-  assert.match(css, /:root\{[^}]*--bg:/);
+  assert.match(css, /:root\{[^}]*--ink:[^}]*--glass:/);
   assert.match(css, /:root\[data-theme=light\]\{/);
 });
 

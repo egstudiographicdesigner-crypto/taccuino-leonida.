@@ -67,6 +67,20 @@ await vai("mappa", 2500); await p.tap("#blay"); await p.waitForTimeout(500);
 controlla(/CC BY 4\.0/.test(await p.textContent("#layers")), "Crediti: visibili nel pannello dei livelli della mappa");
 await foto("mappa-livelli");
 
+// --- Pannelli e tastiera (docs/regole-interfaccia.md)
+await p.keyboard.press("Escape"); await p.waitForTimeout(400);
+controlla(await p.evaluate("document.getElementById('layers').hidden"), "Pannello dei filtri: Esc lo chiude");
+await p.tap("#blay"); await p.waitForTimeout(400);
+const g = await p.locator("#layers .grab").boundingBox();
+await p.mouse.move(g.x + g.width / 2, g.y + 10); await p.mouse.down();
+for (let i = 1; i <= 10; i++) { await p.mouse.move(g.x + g.width / 2, g.y + 10 + i * 20); await p.waitForTimeout(16); }
+await p.mouse.up(); await p.waitForTimeout(400);
+controlla(await p.evaluate("document.getElementById('layers').hidden"), "Pannello dei filtri: trascinato in giù si chiude");
+await vai("taccuino"); await p.tap("#q"); await p.waitForTimeout(300);
+controlla(await p.evaluate("document.body.dataset.tastiera === '1'"), "Mentre si scrive la barra in basso si toglie di mezzo");
+await p.keyboard.press("Enter"); await p.waitForTimeout(300);
+controlla(await p.evaluate("!document.body.dataset.tastiera"), "Con Invio la tastiera si chiude e la barra torna");
+
 controlla(errori.length === 0, `Nessun errore nella pagina${errori.length ? ": " + errori.join(" · ") : ""}`);
 await browser.close();
 chiudi();

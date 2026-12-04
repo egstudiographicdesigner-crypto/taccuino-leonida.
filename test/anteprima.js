@@ -10,14 +10,18 @@ const { url, chiudi } = await avviaServer();
 
 // cosa fotografare: sezione, didascalia, eventuale azione prima della foto, pagina intera o solo lo schermo
 const VISTE = [
-  { h: "home", nome: "Home", intera: true },
-  { h: "taccuino", nome: "Taccuino", intera: true },
+  { h: "home", nome: "Home" },
+  { h: "home", nome: "Home · più in basso", prima: async (p) => { await p.evaluate(() => scrollTo(0, 900)); await p.waitForTimeout(300); } },
+  { h: "taccuino", nome: "Taccuino" },
   { h: "taccuino", nome: "Taccuino · una voce presa", prima: async (p) => {
-      await p.locator("#list input[data-id]").first().check({ force: true }); await p.waitForTimeout(300);
+      await p.locator("#list input[data-id]").first().check({ force: true }); await p.evaluate(() => scrollTo(0, 420)); await p.waitForTimeout(300);
     } },
-  { h: "presi", nome: "Presi", intera: true },
+  { h: "presi", nome: "Presi" },
   { h: "mappa", nome: "Mappa" },
-  { h: "mappa", nome: "Mappa · livelli", prima: async (p) => { await p.tap("#blay"); await p.waitForTimeout(500); } },
+  { h: "mappa", nome: "Mappa · un punto", prima: async (p) => {
+      await p.fill("#mq", "ratface"); await p.waitForTimeout(300); await p.locator("#mres button").first().click(); await p.waitForTimeout(700);
+    } },
+  { h: "mappa", nome: "Mappa · filtri", prima: async (p) => { await p.tap("#blay"); await p.waitForTimeout(500); } },
 ];
 
 const browser = await chromium.launch();
