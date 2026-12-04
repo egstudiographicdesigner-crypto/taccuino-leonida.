@@ -1,0 +1,16 @@
+{
+  "name": "Taccuino di Leonida",
+  "short_name": "Leonida",
+  "description": "Taccuino e mappa interattiva di Leonida per GTA 6: auto, covi, casseforti, carte e collezionabili.",
+  "lang": "it",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#140b26",
+  "theme_color": "#2b0f4d",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable"}
+  ]
+}
