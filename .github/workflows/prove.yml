@@ -1,0 +1,52 @@
+# Prove automatiche a ogni invio di codice (prese da Cupella e adattate): npm test, prova sul telefono nel browser, ricerca di segreti.
+name: Prove
+on:
+  push:
+  pull_request:
+# le prove leggono soltanto: il loro token non può scrivere sul repository.
+# Le azioni sono fissate al commit esatto (non all'etichetta, che si può spostare); Dependabot le aggiorna.
+permissions:
+  contents: read
+env:
+  TZ: Europe/Rome
+jobs:
+  dati:
+    name: npm test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      - run: npm test
+  telefono:
+    name: Prova sul telefono (iPhone 13 nel browser)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7
+        with:
+          node-version: 24
+      # Playwright serve solo qui: non entra nel progetto (--no-save), l'app resta senza dipendenze
+      - run: npm install --no-save playwright@1.63.0 && npx playwright install --with-deps chromium
+      - run: npm run prova-telefono
+      - run: npm run anteprima
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        if: always()
+        with:
+          name: schermate
+          path: test/schermate/
+          retention-days: 7
+  segreti:
+    name: Nessun segreto nel codice
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0 # tutta la cronologia: un segreto tolto dopo resta nei commit vecchi
+      - name: gitleaks (password, chiavi, token)
+        run: |
+          curl -sSLf -o gitleaks.tar.gz https://github.com/gitleaks/gitleaks/releases/download/v8.21.2/gitleaks_8.21.2_linux_x64.tar.gz
+          echo "5bc41815076e6ed6ef8fbecc9d9b75bcae31f39029ceb55da08086315316e3ba  gitleaks.tar.gz" | sha256sum -c -
+          tar xzf gitleaks.tar.gz gitleaks
+          ./gitleaks git --redact --no-banner --verbose .

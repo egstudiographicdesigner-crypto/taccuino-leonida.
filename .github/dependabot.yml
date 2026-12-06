@@ -1,0 +1,8 @@
+# Aggiornamenti automatici (come in Cupella): le azioni usate dalle prove su GitHub restano aggiornate.
+# L'app non ha dipendenze npm.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

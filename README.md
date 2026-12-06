@@ -25,16 +25,26 @@ I "Presi" vengono salvati nel browser del dispositivo (localStorage).
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Le parti che rendono l'app installabile e utilizzabile offline |
 | `scripts/` | Script usati per collegare il Taccuino alla mappa e per preparare i tasselli |
 | `docs/icone.md` | Elenco delle 81 icone da scegliere |
+| `docs/regole-interfaccia.md` | Regole di movimento, tocco e telefono da seguire a ogni modifica |
+| `test/` | Prove automatiche, anteprima del telefono e server per provarla |
+| `.claude/skills/` | Skill di lavoro per Claude (le stesse di Cupella) |
+| `.github/` | Prove che partono da sole su GitHub a ogni invio |
 
 ## Provarla sul computer
 
 Serve un piccolo server locale, perché aprendo il file con un doppio clic il browser blocca il caricamento dei dati:
 
 ```
-python3 -m http.server 8000
+npm run avvia
 ```
 
-Poi apri http://localhost:8000 nel browser.
+Poi apri http://localhost:8000 nel browser; dal telefono, sulla stessa Wi-Fi, l'indirizzo che compare nel terminale.
+
+## Prove
+
+- `npm test`: controlla dati, mappa, icone, service worker e crediti.
+- `npm run prova-telefono`: prova l'app in un iPhone 13 simulato.
+- `npm run anteprima`: crea `test/schermate/anteprima.html`, con tutte le sezioni viste dal telefono.
 
 ## Metterla online (GitHub Pages)
 

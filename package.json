@@ -1,0 +1,12 @@
+{
+  "name": "taccuino-leonida",
+  "private": true,
+  "type": "module",
+  "description": "Taccuino e mappa di Leonida. Nessuna dipendenza: questi comandi servono solo per provarla.",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "avvia": "node test/avvia.js",
+    "anteprima": "node test/anteprima.js",
+    "prova-telefono": "node test/prova_telefono.js"
+  }
+}
