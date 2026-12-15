@@ -7,6 +7,7 @@
 - Chiavi in localStorage: `leonida-got` (i Presi; i valori sono timestamp, i punti presenti solo sulla mappa hanno id `m:<id>`), `leonida-log` (attività recente), `leonida-layers`, `leonida-maphide`, `leonida-base` (sfondo `game` oppure `open`), `leonida-view`. Non cambiarne il formato senza una migrazione, altrimenti si perdono i Presi.
 - Coordinate della mappa: x = gx/32 + 512, y = 512 − gy/32 (gx e gy sono metri nel gioco). Sia i punti sia i due sfondi usano queste unità.
 - Tasselli GTADB: `tiles/game/{z}/{by},{bx}.webp`, blocchi da 8×8 tasselli (2048 px), z da 0 a 5. L'elenco è in `tiles/game/index.json`.
+- Foto dei veicoli: in `map.json` il nono campo di un punto (e il campo `img` di una voce di `data.json`) è un codice "foglio.indice", per esempio `2.37`: riquadro 37 di `img/a2.webp`. Ogni foglio è una griglia 15×14 di riquadri 256×144; `sprite()` in `index.html` li ritaglia con `background-position`.
 - Quando cambi i file in cache, aggiorna il nome della cache in `sw.js` (`leonida-vN`).
 - Lo stile grafico e le icone li decide Lele (vedi `docs/icone.md`). Tieni i colori nelle variabili CSS in `:root`.
 - A ogni modifica dell'interfaccia segui `docs/regole-interfaccia.md` (movimento, tocco, telefono); se una richiesta va contro quelle regole, dillo prima di farla.

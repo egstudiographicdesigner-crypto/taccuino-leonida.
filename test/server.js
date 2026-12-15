@@ -24,6 +24,7 @@ export function pubblico(indirizzo) {
   try { p = path.posix.normalize(decodeURIComponent(new URL(indirizzo, "http://x").pathname)); } catch { return null; }
   if (p === "/") p = "/index.html";
   if (FILE_APP.has(p)) return p;
+  if (/^\/img\/a\d\.webp$/.test(p)) return p; // le foto dei veicoli
   if (p.startsWith("/tiles/") && !p.includes("/.") && /\.(webp|json)$/.test(p)) return p;
   return null;
 }

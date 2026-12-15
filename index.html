@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Taccuino di Leonida</title>
+<meta name="claude:search" content="Taccuino di bordo per GTA 6 in formato telefono: cerca auto, garage, covi, codici delle casseforti, vestiti, carte collezionabili e collezionabili, con le foto dei veicoli. Ogni voce si spunta come presa e si apre su una mappa interattiva di Leonida. Schede di vetro su un cielo al tramonto di Vice City.">
 <meta name="theme-color" content="#12072a">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -283,6 +284,10 @@ body[data-tastiera] .tabs{transform:translate(-50%,calc(100% + var(--s-24)));opa
  .mapv.docked #blay,.mapv.docked [data-mf],.mapv.docked #layers [data-close],.mapv.docked #layers .grab{display:none}
  .mapv.docked #layers .shead{padding-top:var(--s-16)}
 }
+.pic{display:block;width:100%;aspect-ratio:16/9;border-radius:var(--r-m);background-color:var(--glass-in);background-repeat:no-repeat;margin:var(--s-12) 0 0}
+.card .pic{max-width:420px}
+.picnote{display:block;color:var(--mute);font-size:12px;font-weight:600;margin-top:var(--s-4)}
+.thumb{flex:none;width:64px;height:36px;border-radius:8px;background-color:var(--glass-in);background-repeat:no-repeat}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -336,7 +341,7 @@ body[data-tastiera] .tabs{transform:translate(-50%,calc(100% + var(--s-24)));opa
 <div class="bar" aria-hidden="true"><i id="prog" style="width:0"></i></div>
 </section>
 <section class="list" id="list" aria-live="polite"><div class="empty">Carico il taccuino…</div></section>
-<p class="note">Raccolto dalle guide online uscite dopo il lancio (fino al 2 dicembre 2026). I "Presi" restano salvati solo su questo dispositivo. Le posizioni vengono dal progetto aperto <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> di fbritoferreira (CC BY 4.0). Lo sfondo è a scelta: la mappa in stile gioco di <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Map Tiles</a> (GTADB, CC BY 4.0) oppure quella stradale di Open GTA 6 Map; entrambe ricomposte e ridotte per l'app.</p>
+<p class="note">Raccolto dalle guide online uscite dopo il lancio (aggiornato al 15 dicembre 2026). I "Presi" restano salvati solo su questo dispositivo. Le posizioni vengono dal progetto aperto <a href="https://github.com/fbritoferreira/gta6" target="_blank" rel="noopener">Open GTA 6 Map</a> di fbritoferreira (CC BY 4.0), come le foto dei veicoli, ridotte e rinominate per l'app. Lo sfondo è a scelta: la mappa in stile gioco di <a href="https://map.gtadb.org" target="_blank" rel="noopener">GTA VI Map Tiles</a> (GTADB, CC BY 4.0) oppure quella stradale di Open GTA 6 Map; entrambe ricomposte e ridotte per l'app.</p>
 </main>
 </div>
 
@@ -401,6 +406,9 @@ const $=id=>document.getElementById(id);
 const q=$('q'),list=$('list'),hide=$('hide'),clr=$('clr');
 const hl=(txt,words)=>{const h=String(txt);if(!words.length)return esc(h);const n=h.split('').map(ch=>norm(ch).charAt(0)||ch).join('');let out='',i=0;const re=new RegExp(words.map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');let m;while((m=re.exec(n))){if(!m[0].length){re.lastIndex++;continue}out+=esc(h.slice(i,m.index))+'<mark>'+esc(h.slice(m.index,m.index+m[0].length))+'</mark>';i=m.index+m[0].length}return out+esc(h.slice(i))};
 const PIN='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M12 21s7-6.6 7-12a7 7 0 0 0-14 0c0 5.4 7 12 7 12z"/><circle cx="12" cy="9" r="2.5"/></svg>';
+/* foto dei veicoli: 4 fogli da 15x14 riquadri, codice "foglio.indice" */
+const sprite=c=>{const [a,i]=String(c).split('.').map(Number);if(!(a>=0&&i>=0))return '';return `background-image:url(img/a${a}.webp);background-size:1500% 1400%;background-position:${(i%15)/14*100}% ${Math.floor(i/15)/13*100}%`};
+const picHTML=(c,alt)=>c&&sprite(c)?`<div class="pic" role="img" aria-label="${esc(alt)}" style="${sprite(c)}"></div>`:'';
 const codesHTML=(x,words)=>x.c.length?`<div class="codes">${x.c.map(c=>`<span class="code"><small>${esc(c[0])}</small>${hl(c[1],words)}<button type="button" data-copy="${esc(c[1])}">Copia</button></span>`).join('')}</div>`:'';
 const sw=(attr,on,label)=>`<label class="sw"><input type="checkbox" ${attr} ${on?'checked':''}><span class="tr"></span><span>${label}</span></label>`;
 
@@ -422,6 +430,7 @@ function render(){
  list.innerHTML=res.length?page.map(x=>`<article class="card${got[x.id]?' done':''}" id="c-${esc(x.id)}">
   <h2>${hl(x.n,words)}</h2>
   <div class="meta"><span class="tag t">${esc(LABEL[x.t]||x.t)}${x.s?' · '+esc(x.s):''}</span><span class="tag">${hl(x.z,words)}</span>${x.cap?`<span class="tag${x.warn?' w':''}">${esc(x.cap)}</span>`:''}</div>
+  ${picHTML(x.img,'Foto: '+x.n)}
   <p>${hl(x.d,words)}</p>
   ${codesHTML(x,words)}
   <div class="foot">${sw(`data-id="${esc(x.id)}"`,got[x.id],'Preso')}
@@ -509,7 +518,7 @@ function loadMap(){
   else buf=await r.text();
   const m=JSON.parse(buf);
   K=m.kinds.map(([key,name,col,grp],i)=>({i,key,name,col,grp}));G=m.groups;DI=m.districts;
-  P=m.pts.map(([id,k,x,y,n,ty,r,d])=>({id,k,x,y,n,ty,r,d,nb:[]}));
+  P=m.pts.map(([id,k,x,y,n,ty,r,d,im])=>({id,k,x,y,n,ty,r,d,im:im||'',nb:[]}));
   const idx={};P.forEach(p=>idx[p.id]=p);
   D.forEach(x=>(x.p||[]).forEach(pid=>{const p=idx[pid];if(p)p.nb.push(x.id)}));
   byNb=idx;
@@ -650,6 +659,7 @@ function select(p,keepHi){
  sheet.innerHTML=`<div class="grab"></div><div class="shead"><div>
   <div class="meta" style="margin:0 0 8px"><span class="tag t"><span class="dot" style="display:inline-block;width:9px;height:9px;margin-right:6px;background:${esc(k.col)}"></span>${esc(k.name)}</span>${p.r?`<span class="tag">${esc(p.r)}</span>`:''}</div>
   <h2>${esc(p.n)}</h2></div><button class="x" type="button" data-close aria-label="Chiudi">✕</button></div>
+  ${p.im?picHTML(p.im,'Foto: '+p.n)+'<span class="picnote">Foto dalla community di Open GTA 6 Map</span>':''}
   ${p.ty&&p.ty!==p.n?`<p style="font-weight:700">${esc(p.ty)}</p>`:''}
   ${p.d?`<p class="en" lang="en">${esc(p.d)}</p>`:''}
   ${items.length?items.map(x=>`<div class="linked"><span class="tag t" style="justify-self:start">Nel Taccuino · ${esc(LABEL[x.t]||x.t)}${x.s?' · '+esc(x.s):''}</span><h3>${esc(x.n)}</h3><span class="en">${esc(x.z)}</span><p style="margin-top:6px">${esc(x.d)}</p>${codesHTML(x,[])}
@@ -687,7 +697,7 @@ function msearch(){
  mquery=norm(mq.value).split(/\s+/).filter(Boolean);$('mclr').hidden=!mq.value;
  if(!mquery.length){mres.hidden=true;drawSoon();return}
  const r=shownPts();
- mres.innerHTML=r.length?r.slice(0,30).map(p=>`<button type="button" data-p="${esc(p.id)}"><i class="dot" style="background:${esc(K[p.k].col)}"></i><span>${hl(p.n,mquery)}<small>${esc(K[p.k].name)}${p.r?' · '+esc(p.r):''}${p.nb.length?' · nel Taccuino':''}</small></span></button>`).join('')+(r.length>30?`<p>Altri ${r.length-30} punti sono evidenziati sulla mappa.</p>`:'')
+ mres.innerHTML=r.length?r.slice(0,30).map(p=>`<button type="button" data-p="${esc(p.id)}">${p.im?`<i class="thumb" style="${sprite(p.im)}"></i>`:''}<i class="dot" style="background:${esc(K[p.k].col)}"></i><span>${hl(p.n,mquery)}<small>${esc(K[p.k].name)}${p.r?' · '+esc(p.r):''}${p.nb.length?' · nel Taccuino':''}</small></span></button>`).join('')+(r.length>30?`<p>Altri ${r.length-30} punti sono evidenziati sulla mappa.</p>`:'')
   :`<p>Nessun punto per "${esc(mq.value)}".</p>`;
  mres.hidden=false;drawSoon();
 }
@@ -767,6 +777,7 @@ function rowHTML(id,full){
  return `<div class="prow"><i class="dot" style="background:${esc(dot)}"></i><div><b>${esc(name)}</b><small>${esc(meta)}${when?' · '+when:''}</small></div><div class="pa">${acts}${full?`<button class="mb un" type="button" data-un="${esc(id)}" aria-label="Togli ${esc(name)} dai presi">Togli</button>`:''}</div></div>`;
 }
 const UPD=[
+ ['15 dic 2026','Carte e foto delle auto','126 carte nuove: Delights Dancers, Backyard Wrestling e Nine1Nine Dancers sono completi, gli altri set quasi. Le auto hanno la foto, nel Taccuino e sulla mappa, e sulla mappa ci sono 300 veicoli in più.'],
  ['4 dic 2026','Nuovo aspetto','Cielo al tramonto dietro tutta l\'app, schede in vetro e barra in basso che galleggia. I pannelli della mappa si chiudono trascinandoli in giù o con Esc.'],
  ['4 dic 2026','Nuove sezioni','Home, Presi e filtri rapidi sulla mappa. Su computer i filtri restano aperti a sinistra.'],
  ['4 dic 2026','Mappa del gioco','Strade, edifici e moli di tutta Leonida. Puoi tornare alla mappa stradale dai filtri, alla voce Sfondo.'],

@@ -11,8 +11,8 @@ const indice = leggi("index.html");
 const D = json("data.json");
 const M = json("map.json");
 
-test("Taccuino: 658 voci, ognuna con categoria, nome e id unico", () => {
-  assert.equal(D.length, 658);
+test("Taccuino: 784 voci, ognuna con categoria, nome e id unico", () => {
+  assert.equal(D.length, 784);
   const ids = new Set();
   for (const x of D) {
     assert.ok(x.t && x.n && x.id, `voce incompleta: ${JSON.stringify(x).slice(0, 80)}`);
@@ -27,8 +27,8 @@ test("Taccuino: le categorie sono quelle dei filtri dell'app", () => {
   for (const x of D) assert.ok(cats.includes(x.t), `${x.id}: categoria sconosciuta «${x.t}»`);
 });
 
-test("Mappa: 7.209 punti, con tipo esistente e dentro Leonida", () => {
-  assert.equal(M.pts.length, 7209);
+test("Mappa: 7.513 punti, con tipo esistente e dentro Leonida", () => {
+  assert.equal(M.pts.length, 7513);
   const tipi = M.kinds.map((k) => k[0]);
   assert.equal(new Set(M.pts.map((p) => p[0])).size, M.pts.length, "id dei punti ripetuti");
   for (const [id, k, x, y] of M.pts) {
@@ -38,6 +38,29 @@ test("Mappa: 7.209 punti, con tipo esistente e dentro Leonida", () => {
   }
   for (const k of M.kinds) assert.ok(M.groups.includes(k[3]), `tipo ${k[0]} con gruppo sconosciuto ${k[3]}`);
   assert.equal(new Set(tipi).size, tipi.length);
+});
+
+test("Carte: i set completi hanno tutte le loro carte, gli altri lo dicono", () => {
+  const conta = (s) => D.filter((x) => x.t === "Carte" && x.s === s && !x.n.startsWith("Altre ")).length;
+  assert.equal(conta("Delights Dancers"), 18);
+  assert.equal(conta("Backyard Wrestling"), 12);
+  assert.equal(conta("Nine1Nine Dancers"), 36);
+  for (const s of ["Liberty City Swingers", "Liberty City Penetrators", "Liberty City Wrath", "America's Next Top Hooker"]) {
+    const altre = D.find((x) => x.s === s && x.n.startsWith("Altre "));
+    assert.ok(altre, `${s}: manca la voce "Altre N carte"`);
+    assert.equal(conta(s) + Number(altre.n.match(/Altre (\d+)/)[1]), 24, `${s}: le carte non tornano a 24`);
+  }
+});
+
+test("Foto dei veicoli: ogni codice punta a un riquadro che esiste nei fogli img/a0-a3.webp", () => {
+  const ok = (c) => { const [a, i] = String(c).split(".").map(Number); return a >= 0 && a <= 3 && i >= 0 && i < 15 * 14 && existsSync(new URL(`img/a${a}.webp`, radice)); };
+  const conFoto = M.pts.filter((p) => p[8]);
+  assert.ok(conFoto.length > 700, `solo ${conFoto.length} veicoli con foto`);
+  for (const p of conFoto) assert.ok(ok(p[8]), `${p[0]}: foto «${p[8]}» non valida`);
+  const auto = D.filter((x) => (x.t === "Auto" || x.t === "Randy") && x.img);
+  assert.ok(auto.length >= 59, `solo ${auto.length} auto del Taccuino con foto`);
+  for (const x of auto) assert.ok(ok(x.img), `${x.id}: foto «${x.img}» non valida`);
+  assert.match(indice, /const sprite=/, "index.html non sa ritagliare le foto dai fogli");
 });
 
 test("Ogni voce del Taccuino porta a punti che esistono sulla mappa", () => {
@@ -93,6 +116,6 @@ test("I colori stanno nelle variabili di :root", () => {
 });
 
 test("Il server di prova dà solo i file dell'app", () => {
-  for (const ok of ["/", "/index.html", "/data.json", "/sw.js", "/tiles/game/0/0,0.webp", "/tiles/index.json"]) assert.ok(pubblico(ok), ok);
-  for (const no of ["/.git/config", "/CLAUDE.md", "/scripts/build-links.py", "/test/server.js", "/docs/icone.md", "/tiles/../.git/HEAD", "/%2e%2e/etc/passwd", "/package.json"]) assert.equal(pubblico(no), null, no);
+  for (const ok of ["/", "/index.html", "/data.json", "/sw.js", "/tiles/game/0/0,0.webp", "/tiles/index.json", "/img/a0.webp", "/img/a3.webp"]) assert.ok(pubblico(ok), ok);
+  for (const no of ["/.git/config", "/CLAUDE.md", "/scripts/build-links.py", "/test/server.js", "/docs/icone.md", "/tiles/../.git/HEAD", "/%2e%2e/etc/passwd", "/package.json", "/img/../CLAUDE.md", "/img/x.png"]) assert.equal(pubblico(no), null, no);
 });

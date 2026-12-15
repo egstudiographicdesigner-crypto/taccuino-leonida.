@@ -7,9 +7,9 @@ Taccuino e mappa interattiva di GTA 6, pensati per il telefono. Contiene auto, g
 ## Sezioni
 
 - **Home**: apre il Taccuino, mostra quanto hai preso per categoria, gli ultimi presi, l'attività recente e gli aggiornamenti.
-- **Taccuino**: ricerca e filtri sulle 658 voci.
+- **Taccuino**: ricerca e filtri sulle 784 voci. Le auto hanno la foto.
 - **Presi**: tutto quello che hai segnato come preso.
-- **Mappa**: tutta Leonida con 7.209 punti, filtri per gruppo e per tipo, due sfondi a scelta.
+- **Mappa**: tutta Leonida con 7.513 punti (802 veicoli con foto), filtri per gruppo e per tipo, due sfondi a scelta.
 
 I "Presi" vengono salvati nel browser del dispositivo (localStorage).
 
@@ -20,6 +20,7 @@ I "Presi" vengono salvati nel browser del dispositivo (localStorage).
 | `index.html` | Tutta l'app: grafica (CSS) e funzionamento (JavaScript) |
 | `data.json` | Le voci del Taccuino. Il campo `p` elenca i punti collegati sulla mappa |
 | `map.json` | I punti della mappa, i tipi, i gruppi e i nomi delle zone |
+| `img/a0.webp` … `a3.webp` | Le foto dei veicoli, raccolte in 4 fogli da 15×14 riquadri |
 | `tiles/game/` | Sfondo "Mappa del gioco" (GTADB), livelli di zoom da 0 a 5 |
 | `tiles/day/`, `tiles/night/` | Sfondo "Mappa stradale libera" (Open GTA 6 Map), giorno e notte |
 | `manifest.webmanifest`, `sw.js`, `icon-*.png` | Le parti che rendono l'app installabile e utilizzabile offline |
